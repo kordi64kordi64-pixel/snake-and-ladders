@@ -1,0 +1,116 @@
+* { box-sizing: border-box }
+:root { color-scheme: dark; font-family: Tahoma, sans-serif; color: #edf4ff; background: #070b1c }
+body { margin: 0; min-height: 100vh; background: radial-gradient(ellipse at 70% 20%, #212453, transparent 60%), #070b1c }
+main { --edge: clamp(12px, 1.65vw, 32px); --sidebar: clamp(250px, 24vw, 445px); display: grid; direction: ltr; grid-template-columns: var(--sidebar) minmax(0, 1fr); align-content: start; gap: var(--edge); padding: var(--edge); width: 100%; min-height: 100dvh }
+aside, section { direction: rtl; min-width: 0 }
+section { position: relative }
+.board-frame { position: relative }
+#victory, .board-overlay { position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; border-radius: 18px; background: #070a20b8 }
+#victory[hidden], .board-overlay[hidden] { display: none }
+.victory-card { width: min(84%, 400px); padding: 18px 22px 24px; text-align: center; border: 2px solid #ffc26e; border-radius: 22px; background: radial-gradient(ellipse at top,#573553,#11162d 70%); box-shadow: 0 0 42px #ffbd6288; animation: victory-reveal .6s ease-out both }
+.victory-crown { font-size: clamp(42px,8vw,88px); color: #ffcd72; text-shadow: 0 0 26px #ff9a37 }
+#winner { margin: 0; line-height: 1.65; font-size: clamp(18px,3vw,32px); font-weight: bold }
+#next-round { margin-top: 16px; padding: 9px 24px; background: #593841; border-color: #ffc26e; font-weight: bold }
+.standings { max-height: 230px; overflow: auto; margin-top: 12px; border: 1px solid #47709d; border-radius: 12px; padding: 8px; background: #0a1027 }
+.standings table { width: 100%; border-collapse: collapse; text-align: center; font-size: 13px }
+.standings caption { padding: 4px 0 8px; color: #edf4ff; font-weight: bold }
+.standings th, .standings td { padding: 5px 4px; border-bottom: 1px solid #334563 }
+.standings tbody tr:last-child td { border-bottom: 0 }
+#standings-note { color: #ffd498; font-size: 12px }
+@keyframes victory-reveal { from { opacity: 0; transform: scale(.78) } to { opacity: 1; transform: scale(1) } }
+@media(prefers-reduced-motion: reduce) { .victory-card { animation: none } }
+aside { align-self: start; padding: clamp(12px, 1.4vw, 24px); border: 1px solid #47709d; border-radius: 24px; background: radial-gradient(ellipse at 70% 0%, #232950 0%, #0a142d 33%, #080e22 70%); box-shadow: inset 0 0 20px #5578ff35, -3px 4px 17px #12baff36, 4px 4px 19px #8746ff37 }
+h1 { margin: 0 0 18px; padding: 8px; border: 1px solid #728ef0; border-radius: 17px; background: linear-gradient(110deg,#133852,#221c4d 70%,#452257); box-shadow: inset 0 0 12px #a887ff60, 0 0 16px #498bff3a; text-align: center; font-size: clamp(26px,4vw,38px); text-shadow: -2px 0 15px #35eaff, 3px 0 20px #ba61ff }
+.preview-art h1 { position: relative; aspect-ratio: 3.2; padding: 0; border: 0; box-shadow: none; background: url("snakes-and-ladders-preview-v5.png") 4.3% 6.9% / 463% auto no-repeat }
+.preview-art h1 span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+#player-presets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(5px, .7vw, 10px); direction: ltr }
+.player-preset { --preset-light: #a571ff; display: grid; justify-items: center; align-content: center; gap: 4px; min-width: 0; min-height: 96px; padding: 6px 3px 9px; border: 1px solid #915ce4; border-radius: clamp(12px, 1.6vw, 25px); direction: rtl; background: radial-gradient(ellipse at 50% 0%,#332568,#11162e 60%,#0a0e25); box-shadow: inset 0 0 11px #9256ff70, 0 4px 9px #000a; font-size: clamp(10px, 1.1vw, 17px); white-space: nowrap }
+.player-preset:first-child { --preset-light: #5ce5ff; border-color: #3c9adb; background: radial-gradient(ellipse at 50% 0%,#134f6d,#101832 62%,#091424) }
+.player-preset[aria-pressed=true] { border-color: #e8fbff; outline: 1px solid var(--preset-light); box-shadow: inset 0 0 15px var(--preset-light), 0 0 13px var(--preset-light) }
+.player-preset strong { padding-top: 5px; border-top: 1px solid #b1b8ff40; font-weight: 700 }
+.preset-art { display: block; width: clamp(32px, 4vw, 64px); aspect-ratio: 56 / 36; background: url("snakes-and-ladders-preview-v5.png") var(--sprite-x) 23.12% / 2984% auto no-repeat; mix-blend-mode: screen; mask-image: radial-gradient(ellipse 75% 65%, #000 65%, transparent 100%) }
+.preset-art-two { --sprite-x: 4.65% }
+.preset-art-four { --sprite-x: 13.13% }
+.preset-art-six { --sprite-x: 21.24% }
+.player-select { margin-top: 17px; padding: 9px 0 4px; border-block: 1px solid #5774b4; text-align: center }
+#player-select-label { margin: 0 0 12px; font-weight: 700; font-size: clamp(15px, 1.4vw, 21px) }
+.count-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 7px; direction: ltr }
+.count-grid button { position: relative; min-width: 0; aspect-ratio: 1; padding: 2px; border: 1px solid #6784b7; border-radius: 11px; background: linear-gradient(150deg,#1b2b4a,#0a1025 66%); box-shadow: inset 0 0 8px #668cf538, 0 4px 6px #0008; font: bold clamp(14px, 1.55vw, 25px) Tahoma,sans-serif }
+.count-grid button[aria-pressed=true] { border-color: #f5dfef; background: radial-gradient(ellipse at 0% 0%,#ad5efe,#33225d 60%,#132b59); box-shadow: inset 0 0 10px #d388ff, 0 0 12px #a654ff }
+.count-grid button[aria-pressed=true]::after { content: "✓"; position: absolute; z-index: 1; right: -4px; bottom: -5px; display: grid; place-items: center; width: 1.27em; height: 1.27em; border-radius: 50%; color: #fff; background: #00aacf; border: 1px solid #a9fbff; box-shadow: 0 2px 6px #001c3a; font-size: .64em }
+#more-players { margin-top: 10px; font-size: 12px; color: #cbd9ff }
+#more-players summary { width: fit-content; margin-inline: auto; cursor: pointer }
+#extra-counts { margin-top: 8px }
+#board-size { margin: 4px 0 2px }
+.settings { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-top: 13px; font-size: 13px }
+input, button { border: 1px solid #5474a0; border-radius: 9px; background: #101831; color: inherit; padding: 8px; font: inherit }
+input { width: 55px }
+button { cursor: pointer }
+button:disabled { opacity: .58; cursor: default }
+button:focus-visible, input:focus-visible { outline: 2px solid #ffdc7f; outline-offset: 3px }
+#board-size, .hint { color: #b7c8e7; font-size: 13px; line-height: 1.8 }
+#players { display: grid; gap: 5px; max-height: 155px; overflow: auto }
+.player { border-right: 4px solid var(--pawn); padding: 6px 9px; border-radius: 5px; font-size: 13px }
+.player.active { background: #313d68 }
+.dice-stage { display: grid; direction: ltr; grid-template-columns: 1fr 1fr; align-items: end; gap: 8px; min-height: 118px; margin: 8px 0 14px }
+.dice-stage-pawns { align-self: center; width: min(100%, 158px); aspect-ratio: 165 / 131; background: url("snakes-and-ladders-preview-v5.png") 2.8% 70.2% / 1013% auto no-repeat; mix-blend-mode: screen; mask-image: radial-gradient(ellipse 72% 67%, #000 65%, transparent 100%) }
+.dice-pedestal { position: relative; min-height: 104px; display: grid; place-items: center; isolation: isolate; perspective: 320px }
+.dice-pedestal::before { content: ""; z-index: -1; position: absolute; inset: auto 4px 8px; height: 42%; border-radius: 50%; border: 2px solid #7d74ef; background: linear-gradient(110deg,#133652,#0a0d26 65%,#402461); box-shadow: 0 5px 0 #1b2045, -4px 5px 12px #00d9ff7d, 5px 5px 16px #a74bff80 }
+#die { --die-depth: clamp(26.5px,3.3vw,51px); position: relative; direction: ltr; width: calc(2 * var(--die-depth)); aspect-ratio: 1; margin: 3px 7px 24px 0; transform-style: preserve-3d }
+.die-face { position: absolute; inset: 0; display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr); place-items: center; padding: 9px; border: 1px solid #9398bd; border-radius: 14%; backface-visibility: hidden; background: linear-gradient(135deg,#fff,#aabce2); box-shadow: inset -4px -4px 8px #626da180 }
+.pip { width: 8px; height: 8px; border-radius: 50%; background: #172044; box-shadow: inset 1px 2px 2px #000 }
+#roll { width: 100%; padding: 11px; font-size: clamp(16px, 1.65vw, 26px); font-weight: bold; border-color: #9c9bff; background: linear-gradient(110deg,#12485e,#562879); box-shadow: 0 0 15px #937cff61 }
+#roll span { margin-inline-start: .35em; font-size: .8em }
+.preview-art #roll { border-radius: 22px; background: linear-gradient(110deg,#103c5b,#161c41 56%,#452047); border-color: #a4a4ff; box-shadow: inset 3px 1px 9px #26deff94, inset -3px 1px 9px #c46affb5, 0 0 15px #937cff61 }
+.preview-art .die-face { background: linear-gradient(137deg,#fff7ff 12%,#e0dbf1 59%,#9c91c4); box-shadow: inset 0 0 9px #64518d80 }
+#status { min-height: 2.8em; margin-bottom: 0; line-height: 1.5 }
+#voice-status { color: #bce7ff; font-size: 13px; line-height: 1.65 }
+.community-dialog { width: min(94vw, 520px); max-height: 90dvh; padding: 22px; border: 1px solid #a68afb; border-radius: 18px; color: #edf4ff; background: #111834; box-shadow: 0 0 35px #8461ef55 }
+.community-dialog::backdrop { background: #050816c9 }
+.community-dialog h2 { margin: 0 0 12px; font-size: 20px }
+.community-dialog label { display: block; margin: 10px 0 5px }
+.community-dialog input, .community-dialog textarea, .community-dialog select { width: 100%; padding: 8px; border: 1px solid #5474a0; border-radius: 8px; color: inherit; background: #0a1027; font: inherit }
+.community-dialog textarea { resize: vertical }
+.community-dialog button { margin-top: 8px }
+.community-dialog .community-close { float: left; margin: 0; padding: 2px 9px; font-size: 20px }
+.community-status { min-height: 1.3em; font-size: 13px; line-height: 1.65; color: #c3d7fa }
+#feedback-list { overflow-wrap: anywhere; white-space: pre-wrap }
+#feedback-list li + li { margin-top: 7px }
+.social-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px }
+.social-links a { display: inline-flex; gap: 6px; align-items: center; padding: 7px 10px; border: 1px solid #5474a0; border-radius: 8px; color: #edf4ff; text-decoration: none }
+.social-links a[aria-disabled=true] { opacity: .53 }
+.social-links svg, .social-icon { width: 18px; height: 18px }
+.linkedin-icon { display: grid; place-items: center; border-radius: 3px; background: #0a66c2; color: white; font: bold 13px Arial,sans-serif }
+#reward { border-color: #d3a2ff; box-shadow: 0 0 35px #ae65e788; max-height: 100%; overflow: auto }
+#reward-title { color: #e8caff; font-size: clamp(18px, 3vw, 28px); margin: 0 0 8px }
+#reward-popup.penalty #reward { border-color: #ff8296; box-shadow: 0 0 35px #ec577a66 }
+#reward-popup.penalty #reward-title { color: #ffbac5 }
+#reward-popup.penalty #reward-apply { border-color: #ff8296; background: #74384b }
+#reward label { display: block; margin: 8px 0; font-weight: bold }
+#reward label[hidden] { display: none }
+#reward p { margin: 6px 0; line-height: 1.6 }
+#reward button { margin: 8px 3px 0 }
+#reward-apply { border-color: #d3a2ff; background: #573079 }
+#reward-error { color: #ffb6cc }
+#reward-error:empty { display: none }
+.player.eliminated { opacity: .63 }
+#floors { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 9px }
+#floors:empty { display: none }
+#floors [aria-pressed=true] { border-color: #4df7ff; background: #173a53 }
+canvas { width: 100%; height: auto; aspect-ratio: 1; display: block; border-radius: 18px; border: 1px solid #7080ad; background: #0a1025; box-shadow: 0 8px 0 #18274c, 0 12px 0 #10182e, 0 16px 30px #000a, 0 8px 32px #8871ff42 }
+@media(min-width: 761px) {
+  main { max-width: calc(117dvh + var(--sidebar) + 2 * var(--edge)); margin-inline: auto }
+  section { display: flex; flex-direction: column; min-height: 0; height: max(380px, calc(100dvh - 2 * var(--edge) - 12px)) }
+  #floors { flex: 0 0 auto }
+  .board-stage { flex: 1 1 0; min-height: 0; container-type: size; display: grid; place-items: start center }
+  .board-frame { width: min(100%, 117cqh) }
+  canvas { aspect-ratio: 1.17; box-shadow: 0 8px 0 #273a69, 0 12px 0 #141c39, 0 16px 25px #000d, -12px 16px 28px #19caff47, 12px 16px 28px #ad42ff54 }
+}
+@media(max-width: 760px) {
+  main { grid-template-columns: minmax(0, 1fr); gap: 12px }
+  aside { padding: 12px }
+  h1 { max-width: 360px; margin-inline: auto }
+  .dice-stage { width: min(100%, 320px); margin-inline: auto }
+  #players { display: flex; overflow: auto }
+  .player { white-space: nowrap }
+}

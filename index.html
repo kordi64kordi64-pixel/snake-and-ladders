@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>مار و پله</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="game.js"></script>
+  <script defer src="voice.js"></script>
+  <script defer src="community.js"></script>
+</head>
+<body>
+  <main>
+    <aside>
+      <h1><span>مار و پله</span></h1>
+      <div id="player-presets" aria-label="اندازهٔ صفحه">
+        <button class="player-preset" id="preset-1" type="button" aria-pressed="true">
+          <span class="preset-art preset-art-two" aria-hidden="true"></span>
+          <span>۱ تا ۲ بازیکن</span><strong>۱۰۰ خانه</strong>
+        </button>
+        <button class="player-preset" id="preset-3" type="button" aria-pressed="false">
+          <span class="preset-art preset-art-four" aria-hidden="true"></span>
+          <span>۳ تا ۴ بازیکن</span><strong>۲۰۰ خانه</strong>
+        </button>
+        <button class="player-preset" id="preset-5" type="button" aria-pressed="false">
+          <span class="preset-art preset-art-six" aria-hidden="true"></span>
+          <span>۵ تا ۶ بازیکن</span><strong>۳۰۰ خانه</strong>
+        </button>
+      </div>
+      <div class="player-select">
+        <p id="player-select-label">انتخاب بازیکن</p>
+        <input id="count" type="number" min="1" max="24" value="2" hidden>
+        <div id="player-counts" class="count-grid" role="group" aria-labelledby="player-select-label"></div>
+        <details id="more-players">
+          <summary>بازیکنان بیشتر</summary>
+          <div id="extra-counts" class="count-grid" role="group" aria-label="انتخاب ۷ تا ۲۴ بازیکن"></div>
+        </details>
+        <p id="board-size"></p>
+      </div>
+      <div class="dice-stage">
+        <span class="dice-stage-pawns" aria-hidden="true"></span>
+        <div class="dice-pedestal"><div id="die" aria-label="تاس"></div></div>
+      </div>
+      <button id="roll" type="button">تاس بریز <span aria-hidden="true">▶</span></button>
+      <p id="status" role="status"></p>
+      <p id="voice-status" role="status" hidden></p>
+      <div id="players" aria-label="بازیکنان"></div>
+      <div class="settings">
+        <button id="restart">بازی تازه</button>
+        <button id="fullscreen" type="button" aria-pressed="false">تمام‌صفحه</button>
+        <button id="voice-toggle" type="button" aria-pressed="false">فعال کردن صوت</button>
+        <button id="open-feedback" type="button">پیشنهاد</button>
+        <button id="open-share" type="button">اشتراک‌گذاری</button>
+      </div>
+      <p class="hint">اگر مار خانهٔ مهره را هدف بگیرد، همان لحظه نیش می‌زند. برای برد، با عدد دقیق به خانهٔ آخر برس.</p>
+      <p class="hint">نشان بنفش یعنی جایزهٔ مخفی و نشان قرمز یعنی تنبیه.</p>
+      <div class="standings">
+        <table>
+          <caption id="standings-title">جدول بردها</caption>
+          <thead><tr><th scope="col">رتبه</th><th scope="col">بازیکن</th><th scope="col">برد</th></tr></thead>
+          <tbody id="standings"></tbody>
+        </table>
+        <p id="standings-note" hidden>مرورگر اجازهٔ ذخیره نمی‌دهد. بردها تا وقتی صفحه باز است حفظ می‌شوند.</p>
+      </div>
+    </aside>
+    <section aria-label="صفحهٔ مار و پله">
+      <div id="floors" aria-label="بخش‌های صفحه"></div>
+      <div class="board-stage"><div class="board-frame">
+        <canvas id="board" width="1000" height="1000" aria-label="صفحهٔ بازی و موقعیت مهره‌ها"></canvas>
+        <div id="reward-popup" class="board-overlay" role="dialog" aria-modal="true" aria-labelledby="reward-title" hidden>
+          <form id="reward" class="victory-card" novalidate>
+            <h2 id="reward-title">جایزهٔ مخفی</h2>
+            <p id="reward-help"></p>
+            <label id="reward-label" for="reward-value"></label>
+            <input id="reward-value" type="text" inputmode="numeric" autocomplete="off" aria-describedby="reward-help reward-error">
+            <p id="reward-error" role="alert"></p>
+            <button id="reward-apply" type="submit">اعمال</button>
+            <button id="skip-reward" type="button">رد کردن</button>
+          </form>
+        </div>
+        <div id="victory" hidden><div class="victory-card">
+          <div class="victory-crown" aria-hidden="true">♛</div>
+          <p id="winner"></p>
+          <button id="next-round" type="button">دور بعد</button>
+        </div></div>
+      </div></div>
+    </section>
+  </main>
+  <dialog id="feedback-dialog" class="community-dialog" aria-labelledby="feedback-title">
+    <button class="community-close" type="button" aria-label="بستن">×</button>
+    <h2 id="feedback-title">پیشنهاد و گزارش باگ</h2>
+    <form id="feedback-form">
+      <label for="feedback-kind">نوع بازخورد</label>
+      <select id="feedback-kind"><option>پیشنهاد</option><option>گزارش باگ</option></select>
+      <label for="feedback-text">توضیح</label>
+      <textarea id="feedback-text" rows="4" maxlength="4000" required placeholder="اگر باگ است، بگو چطور اتفاق افتاد."></textarea>
+      <button type="submit">ذخیره روی این دستگاه</button>
+      <button id="feedback-issue" type="button">باز کردن فرم GitHub</button>
+    </form>
+    <p id="feedback-status" class="community-status" role="status"></p>
+    <details>
+      <summary>بازخوردهای ذخیره‌شده</summary>
+      <ol id="feedback-list"></ol>
+    </details>
+  </dialog>
+  <dialog id="share-dialog" class="community-dialog" aria-labelledby="share-title">
+    <button class="community-close" type="button" aria-label="بستن">×</button>
+    <h2 id="share-title">اشتراک‌گذاری</h2>
+    <label for="share-game">نشانی عمومی بازی</label>
+    <input id="share-game" type="url" dir="ltr" placeholder="https://example.com/game/">
+    <label for="share-repo">نشانی مخزن GitHub</label>
+    <input id="share-repo" type="url" dir="ltr" placeholder="https://github.com/owner/repository">
+    <div class="social-links">
+      <a id="share-github" target="_blank" rel="noopener noreferrer" aria-disabled="true">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 1.73 2.64 1.23 3.28.94.1-.73.39-1.23.71-1.52-2.5-.28-5.13-1.25-5.13-5.58 0-1.23.44-2.23 1.16-3.02-.11-.28-.5-1.43.11-2.98 0 0 .95-.3 3.08 1.15a10.7 10.7 0 0 1 5.61 0c2.13-1.45 3.08-1.15 3.08-1.15.62 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.34-2.64 5.29-5.15 5.57.4.35.76 1.03.76 2.07v3.12c0 .3.2.65.78.54A11.2 11.2 0 0 0 12 .8Z"/></svg>
+        GitHub
+      </a>
+      <a id="share-linkedin" target="_blank" rel="noopener noreferrer" aria-disabled="true"><span class="social-icon linkedin-icon" aria-hidden="true">in</span> LinkedIn</a>
+      <a id="share-telegram" target="_blank" rel="noopener noreferrer" aria-disabled="true">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M22 3.5 2.2 11.1c-1.35.53-1.33 1.28-.24 1.62l5.08 1.58 1.94 5.89c.23.64.13.9.8.9.52 0 .75-.24 1.05-.53l2.44-2.37 5.08 3.75c.94.52 1.61.25 1.85-.88L23.54 4.8c.34-1.36-.52-1.97-1.54-1.3ZM8 13.95l11-6.94c.55-.33 1.04-.15.63.21l-9.08 8.2-.36 3.72L8 13.95Z"/></svg> تلگرام
+      </a>
+    </div>
+    <button id="copy-share" type="button">کپی نشانی اشتراک</button>
+    <p id="share-status" class="community-status" role="status"></p>
+  </dialog>
+</body>
+</html>
